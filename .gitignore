@@ -1,0 +1,5 @@
+# This repo only hosts the HandyHops privacy policy page (GitHub Pages).
+# Ignore everything except the page itself – keys, builds and app source must never be published here.
+/*
+!/index.html
+!/.gitignore
