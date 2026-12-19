@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HandyHops – connecting AI…</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #fff; color: #1d2530; display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
+  main { text-align: center; padding: 24px; max-width: 420px; }
+  a.btn { display: inline-block; margin-top: 16px; background: #0F6E5A; color: #fff; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  p { color: #5b6675; }
+</style>
+</head>
+<body>
+<main>
+  <h2>Returning to HandyHops…</h2>
+  <p>If the app does not open by itself, tap the button.</p>
+  <a class="btn" id="open" href="handyhops://openrouter">Open HandyHops</a>
+</main>
+<script>
+  // OpenRouter OAuth (PKCE) callback: forward the one-time code and state to the app. Nothing is stored or sent anywhere else.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var out = new URLSearchParams();
+    ['code', 'state', 'error'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+    var target = 'handyhops://openrouter' + (out.toString() ? '?' + out.toString() : '');
+    document.getElementById('open').href = target;
+    location.replace(target);
+  })();
+</script>
+</body>
+</html>
